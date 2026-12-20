@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Pipeline Command Center</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">CP</div><div><h1>Content Pipeline <span>Command Center</span></h1><p>11 channels · YouTube + Facebook · one screen</p></div></div>
+  <div class="top-actions">
+    <div class="clock"><span id="clock">--:--:--</span><small>Asia/Jakarta (WIB)</small></div>
+    <button id="btn-summary" class="btn primary">Generate daily report</button>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid-main">
+    <div class="panel span2">
+      <div class="panel-head"><h2>Today's upload schedule</h2><span class="badge" id="schedule-count"></span></div>
+      <div id="timeline" class="timeline"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>⚠ Token &amp; health warnings</h2></div>
+      <div id="warnings"></div>
+      <div class="panel-head mt"><h2>Format experiments</h2></div>
+      <div id="experiments"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head wrap">
+      <h2>Channels</h2>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search channel / episode…">
+        <select id="filter-status">
+          <option value="">All statuses</option><option>live</option><option>scheduled</option>
+          <option>rendering</option><option>queued</option><option>blocked</option>
+        </select>
+      </div>
+    </div>
+    <div id="channels" class="channel-grid"></div>
+  </section>
+
+  <section class="grid-main">
+    <div class="panel span2">
+      <div class="panel-head"><h2>Episode queue</h2><span class="badge">click status to advance →</span></div>
+      <table class="queue"><thead><tr><th>Channel</th><th>Episode</th><th>Slot</th><th>Platforms</th><th>Status</th></tr></thead>
+      <tbody id="queue"></tbody></table>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Queue a new episode</h2></div>
+      <form id="add-form">
+        <label>Channel<select id="f-channel" required></select></label>
+        <label>Episode title<input id="f-title" required placeholder="ep51 — …"></label>
+        <label>Slot (WIB)<input id="f-slot" type="time" value="09:00" required></label>
+        <button class="btn primary full" type="submit">Add to queue</button>
+      </form>
+      <div class="panel-head mt"><h2>7-day output</h2></div>
+      <div id="chart" class="chart"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="report-dialog">
+  <h2>Daily report — <span id="report-date"></span></h2>
+  <pre id="report-text"></pre>
+  <div class="dialog-actions">
+    <button id="btn-copy" class="btn primary">Copy report</button>
+    <button id="btn-close" class="btn">Close</button>
+  </div>
+</dialog>
+
+<footer>ForgeHacks December 2026 · Open Innovation · Demo data only — no real credentials or tokens.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
